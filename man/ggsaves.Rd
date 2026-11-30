@@ -4,7 +4,16 @@
 \alias{ggsaves}
 \title{Save plot to common filetypes}
 \usage{
-ggsaves(plot, prefix, outfolder, dpi = 300, width = 8, height = 5, ...)
+ggsaves(
+  plot,
+  prefix,
+  outfolder,
+  dpi = 300,
+  width = 8,
+  height = 5,
+  skip = FALSE,
+  ...
+)
 }
 \arguments{
 \item{plot}{Plot to save, defaults to last plot displayed.}
@@ -14,9 +23,14 @@ ggsaves(plot, prefix, outfolder, dpi = 300, width = 8, height = 5, ...)
 \item{outfolder}{folder to save files in}
 
 \item{dpi}{Plot resolution. Also accepts a string input: "retina" (320),
-"print" (300), or "screen" (72). Applies only to raster output types.}
+"print" (300), or "screen" (72). Only applies when converting pixel units,
+as is typical for raster output types.}
 
 \item{width, height}{Plot size in units ("in", "cm", "mm", or "px"). If not supplied, uses the size of current graphics device.}
+
+\item{skip}{Do NOT actually save the file.
+Used so notebooks can be easily configured to not save (overwrite) figures
+every rerun.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:ggsave]{ggplot2::ggsave}}
@@ -52,7 +66,7 @@ Run for its side effects. Returns invisible(NULL)
 Save plot to common filetypes
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 
 # Create Plot

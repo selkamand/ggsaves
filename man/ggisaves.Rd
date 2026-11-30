@@ -13,7 +13,8 @@ ggisaves(
   background = "white",
   dpi = 300,
   width = 8,
-  height = 5
+  height = 5,
+  skip = FALSE
 )
 }
 \arguments{
@@ -33,6 +34,10 @@ Defaults to white.}
 \item{dpi}{resolution to save raster image files.}
 
 \item{width, height}{Plot size in inches.}
+
+\item{skip}{Do NOT actually save the file.
+Used so notebooks can be easily configured to not save (overwrite) figures
+every rerun.}
 }
 \value{
 Run for its side effects. Returns invisible(NULL)
@@ -41,7 +46,7 @@ Run for its side effects. Returns invisible(NULL)
 Save interactive plot to common filetypes
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 library(ggiraph)
 # Make static ggplot
