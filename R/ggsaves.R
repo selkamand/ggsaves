@@ -63,11 +63,24 @@ ggsaves <- function(
   )
 
   # PDF
+  pdf_device <- function() {
+    if (capabilities("cairo")) {
+      grDevices::cairo_pdf
+    } else {
+      warning(
+        "Cairo graphics support is unavailable. Falling back to the standard ",
+        "PDF device, which may not render Unicode characters correctly. ",
+        "Consider using an R installation with Cairo support.",
+      )
+      grDevices::pdf
+    }
+  }
+
   ggplot2::ggsave(
     plot = plot,
     filename = paste0(prefix, '.pdf'),
     path = outfolder,
-    device = "pdf",
+    device = pdf_device(),
     width = width,
     height = height,
     ...
